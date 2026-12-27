@@ -265,6 +265,75 @@ footer {
     gap: 8px;
   }
 }
+
+/* ALLE MEMORY-BILDER GROSS DARSTELLEN */
+
+.card-front {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  gap: 3px;
+  background: #d8f4dd;
+  overflow: hidden;
+}
+
+/* Bildbereich nutzt fast die gesamte Karte */
+.picture-area {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #d8f4dd;
+}
+
+/* Comic-Bild vergrößern */
+.picture-area img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+/* Verhindert doppelte Bilder und Emojis */
+.picture-area img[hidden],
+.picture-area .emoji[hidden] {
+  display: none !important;
+}
+
+/* Emoji nur bei fehlendem Bild */
+.picture-area .emoji:not([hidden]) {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(50px, 8vw, 100px);
+}
+
+/* Beschriftung direkt unter dem Bild */
+.card-label {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 3px 2px;
+  text-align: center;
+  font-size: clamp(10px, 1.5vw, 15px);
+  font-weight: bold;
+  color: #174b40;
+  line-height: 1.2;
+}
+
+/* Gefundene Paare */
+.card.matched .card-front {
+  background: #d8f4dd;
+  border-color: #27a365;
+}
 </style>
 </head>
 
