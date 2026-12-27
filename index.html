@@ -19,31 +19,34 @@ body {
 }
 
 main {
-  max-width: 1050px;
+  max-width: 1100px;
   margin: auto;
   padding: 20px;
 }
 
 h1 {
   text-align: center;
-  font-size: 2.2rem;
+  font-size: clamp(26px, 5vw, 42px);
+  margin-bottom: 10px;
 }
 
 .subtitle {
   text-align: center;
+  font-size: 17px;
   line-height: 1.6;
 }
 
 .controls {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin: 25px 0;
 }
 
-select, .control-button {
+select,
+.control-button {
   padding: 12px;
   border-radius: 10px;
   border: 2px solid #147d68;
@@ -56,6 +59,10 @@ select, .control-button {
   color: white;
 }
 
+.control-button:hover {
+  background: #0d5f50;
+}
+
 .stats {
   display: flex;
   justify-content: center;
@@ -63,8 +70,10 @@ select, .control-button {
   gap: 25px;
   font-size: 20px;
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
+
+/* MEMORY-SPIELFELD */
 
 .board {
   display: grid;
@@ -72,10 +81,12 @@ select, .control-button {
   gap: 12px;
 }
 
+/* MEMORY-KARTE */
+
 .card {
   position: relative;
-  aspect-ratio: 1;
-  border: 0;
+  aspect-ratio: 1 / 1;
+  border: none;
   background: transparent;
   padding: 0;
   cursor: pointer;
@@ -100,49 +111,87 @@ select, .control-button {
   inset: 0;
   border-radius: 14px;
   backface-visibility: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
 }
 
+/* KARTENRÜCKSEITE */
+
 .card-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #147d68;
   border: 4px solid #d6b15c;
   color: white;
-  font-size: 55px;
+  font-size: clamp(30px, 6vw, 60px);
 }
 
+/* KARTENVORDERSEITE */
+
 .card-front {
+  display: flex;
+  flex-direction: column;
   background: white;
   border: 3px solid #d6b15c;
   transform: rotateY(180deg);
-  flex-direction: column;
   padding: 6px;
   gap: 5px;
 }
 
-.card-front img {
-  width: 100%;
+/* WICHTIG: DAS GANZE FOTO ANZEIGEN */
+
+.picture-area {
+  position: relative;
+  flex: 1 1 0;
   min-height: 0;
-  flex: 1;
-  object-fit: cover;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #fffdf7;
   border-radius: 8px;
 }
 
-.emoji {
-  font-size: clamp(35px, 7vw, 85px);
-  flex: 1;
-  display: flex;
-  align-items: center;
+.picture-area img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
+/* EMOJI NUR BEI FEHLENDEM FOTO */
+
+.picture-area .emoji {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(35px, 7vw, 85px);
+}
+
+.picture-area .emoji[hidden],
+.picture-area img[hidden] {
+  display: none !important;
+}
+
+/* KARTENNAME */
+
 .card-label {
-  font-size: clamp(10px, 1.7vw, 15px);
-  font-weight: bold;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 5px 2px;
   text-align: center;
+  font-size: clamp(10px, 1.5vw, 16px);
+  font-weight: bold;
+  color: #174b40;
   overflow-wrap: anywhere;
 }
+
+/* GEFUNDENES PAAR */
 
 .card.matched .card-front {
   background: #d8f4dd;
@@ -154,25 +203,31 @@ select, .control-button {
   outline-offset: 3px;
 }
 
+/* LERNERKLÄRUNG */
+
 .explanation {
   background: white;
   border: 3px solid #d6b15c;
   border-radius: 16px;
-  padding: 20px;
+  padding: 22px;
   margin-top: 25px;
   text-align: center;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .explanation h2 {
   margin-top: 0;
+  color: #147d68;
 }
+
+/* BELOHNUNG */
 
 .reward {
   text-align: center;
   font-size: 24px;
   font-weight: bold;
   margin: 25px 0;
+  color: #147d68;
 }
 
 footer {
@@ -180,6 +235,8 @@ footer {
   margin: 30px 0;
   font-size: 13px;
 }
+
+/* SMARTPHONE */
 
 @media (max-width: 500px) {
   main {
@@ -191,12 +248,21 @@ footer {
   }
 
   .card-back {
-    font-size: 32px;
     border-width: 2px;
   }
 
   .card-front {
     padding: 3px;
+    border-width: 2px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    padding: 3px 1px;
+  }
+
+  .controls {
+    gap: 8px;
   }
 }
 </style>
@@ -210,7 +276,7 @@ footer {
 
 <p class="subtitle" id="subtitle">
 Entdecke die islamische Pilgerfahrt!
-Finde die gleichen Bilder und lerne etwas Neues.
+Finde die gleichen Comic-Bilder und lerne etwas Neues.
 </p>
 
 <div class="controls">
@@ -233,11 +299,11 @@ Finde die gleichen Bilder und lerne etwas Neues.
 </select>
 </label>
 
-<button class="control-button" id="sound">
+<button class="control-button" id="sound" type="button">
 🔊 Ton an
 </button>
 
-<button class="control-button" id="restart">
+<button class="control-button" id="restart" type="button">
 🔄 Neues Spiel
 </button>
 
@@ -253,7 +319,7 @@ Finde die gleichen Bilder und lerne etwas Neues.
 
 <section class="explanation" id="explanation" aria-live="polite">
 <h2>📖 Wusstest du schon?</h2>
-<p>Finde ein Kartenpaar, um etwas über die Haddsch zu lernen!</p>
+<p>Finde ein Kartenpaar und lerne etwas über die Haddsch!</p>
 </section>
 
 <div id="reward" class="reward" aria-live="polite"></div>
@@ -267,7 +333,10 @@ Islamisches Lernmemory für Kinder von 8 bis 12 Jahren
 <script>
 "use strict";
 
-// Alle 13 Lernkarten
+/* =====================================
+   ALLE 13 MEMORY-BILDPAARE
+===================================== */
+
 const cards = [
   {
     de: "Kaaba",
@@ -375,7 +444,10 @@ const cards = [
   }
 ];
 
-// Spieleinstellungen
+/* =====================================
+   SPIELVARIABLEN
+===================================== */
+
 const board = document.getElementById("board");
 const pointsElement = document.getElementById("points");
 const movesElement = document.getElementById("moves");
@@ -388,10 +460,12 @@ const level = document.getElementById("level");
 let firstCard = null;
 let secondCard = null;
 let locked = false;
+
 let moves = 0;
 let points = 0;
 let found = 0;
 let totalPairs = 13;
+
 let soundEnabled = true;
 let audioContext = null;
 let hideTimer = null;
@@ -401,7 +475,10 @@ function isArabic() {
   return language.value === "ar";
 }
 
-// Geräusche ohne zusätzliche Audiodateien
+/* =====================================
+   GERÄUSCHE
+===================================== */
+
 function playSound(frequency) {
   if (!soundEnabled) return;
 
@@ -441,7 +518,10 @@ function playSound(frequency) {
   }
 }
 
-// Karten zufällig mischen
+/* =====================================
+   KARTEN MISCHEN
+===================================== */
+
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -452,29 +532,46 @@ function shuffle(array) {
   return array;
 }
 
-// Bild oder Emoji anzeigen
-function createPicture(item) {
-  const picture = document.createElement("img");
+/* =====================================
+   BILDER KORREKT ANZEIGEN
+===================================== */
 
-  picture.src = "images/" + item.image;
-  picture.alt = "";
+function createPicture(item) {
+  const area = document.createElement("div");
+  area.className = "picture-area";
+
+  const picture = document.createElement("img");
+  picture.alt = item.de;
 
   const fallback = document.createElement("div");
   fallback.className = "emoji";
   fallback.textContent = item.emoji;
   fallback.hidden = true;
 
+  picture.onload = function() {
+    picture.hidden = false;
+    fallback.hidden = true;
+  };
+
   picture.onerror = function() {
-    picture.remove();
+    picture.hidden = true;
     fallback.hidden = false;
   };
 
-  return [picture, fallback];
+  area.append(picture, fallback);
+
+  picture.src = "images/" + item.image;
+
+  return area;
 }
 
-// Lerntext anzeigen
+/* =====================================
+   LERNERKLÄRUNGEN
+===================================== */
+
 function showExplanation(item) {
   lastExplanation = item;
+
   explanation.replaceChildren();
 
   const title = document.createElement("h2");
@@ -489,11 +586,13 @@ function showExplanation(item) {
     : item.infoDE;
 
   explanation.dir = isArabic() ? "rtl" : "ltr";
+
   explanation.append(title, text);
 }
 
 function showWelcome() {
   lastExplanation = null;
+
   explanation.replaceChildren();
 
   const title = document.createElement("h2");
@@ -505,18 +604,24 @@ function showWelcome() {
 
   text.textContent = isArabic()
     ? "اعثر على صورتين متطابقتين لتتعلم عن الحج!"
-    : "Finde ein Kartenpaar, um etwas über die Haddsch zu lernen!";
+    : "Finde ein Kartenpaar und lerne etwas über die Haddsch!";
 
   explanation.dir = isArabic() ? "rtl" : "ltr";
+
   explanation.append(title, text);
 }
 
-// Eine Karte erstellen
+/* =====================================
+   MEMORY-KARTEN ERSTELLEN
+===================================== */
+
 function createCard(item, id) {
   const button = document.createElement("button");
+
   button.type = "button";
   button.className = "card";
   button.dataset.id = id;
+
   button.setAttribute(
     "aria-label",
     isArabic() ? "بطاقة مخفية" : "Verdeckte Karte"
@@ -532,13 +637,17 @@ function createCard(item, id) {
   const front = document.createElement("div");
   front.className = "card-face card-front";
 
-  const [picture, fallback] = createPicture(item);
+  const picture = createPicture(item);
 
   const label = document.createElement("span");
   label.className = "card-label";
-  label.textContent = isArabic() ? item.ar : item.de;
 
-  front.append(picture, fallback, label);
+  label.textContent = isArabic()
+    ? item.ar
+    : item.de;
+
+  front.append(picture, label);
+
   inner.append(back, front);
   button.append(inner);
 
@@ -549,7 +658,10 @@ function createCard(item, id) {
   return button;
 }
 
-// Karte aufdecken
+/* =====================================
+   KARTEN AUFDECKEN
+===================================== */
+
 function flipCard(button, item, id) {
   if (locked) return;
 
@@ -561,6 +673,7 @@ function flipCard(button, item, id) {
   }
 
   button.classList.add("flipped");
+
   playSound(480);
 
   if (firstCard === null) {
@@ -574,7 +687,8 @@ function flipCard(button, item, id) {
   movesElement.textContent = moves;
 
   if (firstCard.id === secondCard.id) {
-    // Richtiges Paar
+
+    // Richtiges Kartenpaar
     firstCard.button.classList.add("matched");
     secondCard.button.classList.add("matched");
 
@@ -596,8 +710,10 @@ function flipCard(button, item, id) {
     if (found === totalPairs) {
       showReward();
     }
+
   } else {
-    // Falsches Paar
+
+    // Falsches Kartenpaar
     locked = true;
 
     hideTimer = setTimeout(function() {
@@ -606,13 +722,17 @@ function flipCard(button, item, id) {
 
       firstCard = null;
       secondCard = null;
+
       locked = false;
       hideTimer = null;
     }, 1100);
   }
 }
 
-// Belohnung
+/* =====================================
+   BELOHNUNG
+===================================== */
+
 function showReward() {
   reward.textContent = isArabic()
     ? "🏆 أحسنت! لقد وجدت جميع الأزواج! ⭐ " +
@@ -623,7 +743,10 @@ function showReward() {
   playSound(1050);
 }
 
-// Neues Spiel
+/* =====================================
+   NEUES SPIEL
+===================================== */
+
 function startGame() {
   if (hideTimer !== null) {
     clearTimeout(hideTimer);
@@ -643,12 +766,12 @@ function startGame() {
   foundElement.textContent = "0";
 
   reward.textContent = "";
+
   showWelcome();
 
   totalPairs = Number(level.value);
 
   const selectedCards = cards.slice(0, totalPairs);
-
   const deck = [];
 
   selectedCards.forEach(function(item, index) {
@@ -657,6 +780,7 @@ function startGame() {
   });
 
   shuffle(deck);
+
   board.replaceChildren();
 
   deck.forEach(function(entry) {
@@ -666,17 +790,22 @@ function startGame() {
   });
 }
 
-// Sprache wechseln
+/* =====================================
+   SPRACHE WECHSELN
+===================================== */
+
 language.addEventListener("change", function() {
   document.documentElement.lang = language.value;
 
   document.getElementById("subtitle").textContent =
     isArabic()
       ? "اكتشف رحلة الحج! اعثر على الصور المتطابقة وتعلم شيئا جديدا."
-      : "Entdecke die islamische Pilgerfahrt! Finde die gleichen Bilder und lerne etwas Neues.";
+      : "Entdecke die islamische Pilgerfahrt! Finde die gleichen Comic-Bilder und lerne etwas Neues.";
 
   document.getElementById("restart").textContent =
-    isArabic() ? "🔄 لعبة جديدة" : "🔄 Neues Spiel";
+    isArabic()
+      ? "🔄 لعبة جديدة"
+      : "🔄 Neues Spiel";
 
   document.getElementById("sound").textContent =
     soundEnabled
@@ -687,7 +816,9 @@ language.addEventListener("change", function() {
     const id = Number(button.dataset.id);
 
     button.querySelector(".card-label").textContent =
-      isArabic() ? cards[id].ar : cards[id].de;
+      isArabic()
+        ? cards[id].ar
+        : cards[id].de;
   });
 
   if (lastExplanation) {
@@ -701,7 +832,10 @@ language.addEventListener("change", function() {
   }
 });
 
-// Ton ein- und ausschalten
+/* =====================================
+   TON EIN- UND AUSSCHALTEN
+===================================== */
+
 document.getElementById("sound").addEventListener(
   "click",
   function() {
@@ -713,7 +847,10 @@ document.getElementById("sound").addEventListener(
   }
 );
 
-// Neustart
+/* =====================================
+   NEUSTART
+===================================== */
+
 document.getElementById("restart").addEventListener(
   "click",
   startGame
@@ -721,8 +858,10 @@ document.getElementById("restart").addEventListener(
 
 level.addEventListener("change", startGame);
 
-// Spiel starten
+/* SPIEL STARTEN */
+
 startGame();
+
 </script>
 
 </body>
