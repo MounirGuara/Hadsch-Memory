@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,9 @@
 <title>Haddsch-Memory für Kinder</title>
 
 <style>
+
+/* GRUNDEINSTELLUNGEN */
+
 * {
   box-sizing: border-box;
 }
@@ -36,6 +40,8 @@ h1 {
   line-height: 1.6;
 }
 
+/* SPIELEINSTELLUNGEN */
+
 .controls {
   display: flex;
   justify-content: center;
@@ -63,6 +69,13 @@ select,
   background: #0d5f50;
 }
 
+.control-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* PUNKTE UND SPIELZÜGE */
+
 .stats {
   display: flex;
   justify-content: center;
@@ -71,6 +84,49 @@ select,
   font-size: 20px;
   font-weight: bold;
   margin-bottom: 25px;
+}
+
+/* SPIELERANZEIGE */
+
+.player-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px auto;
+  max-width: 800px;
+}
+
+.player-box {
+  background: white;
+  border: 3px solid #d6b15c;
+  border-radius: 14px;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.player-box.active {
+  background: #d8f4dd;
+  border-color: #147d68;
+  box-shadow: 0 0 12px #147d6855;
+}
+
+.player-name {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.player-score {
+  font-size: 24px;
+  color: #147d68;
+}
+
+.current-turn {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #147d68;
+  margin: 20px 0;
 }
 
 /* MEMORY-SPIELFELD */
@@ -131,37 +187,38 @@ select,
 .card-front {
   display: flex;
   flex-direction: column;
-  background: white;
+  background: #d8f4dd;
   border: 3px solid #d6b15c;
   transform: rotateY(180deg);
-  padding: 6px;
-  gap: 5px;
+  padding: 5px;
+  gap: 3px;
 }
 
-/* WICHTIG: DAS GANZE FOTO ANZEIGEN */
+/* GROSSE COMIC-BILDER */
 
 .picture-area {
   position: relative;
+  display: flex;
+  width: 100%;
   flex: 1 1 0;
   min-height: 0;
-  width: 100%;
-  display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  background: #fffdf7;
-  border-radius: 8px;
+  background: #d8f4dd;
+  border-radius: 10px;
 }
 
 .picture-area img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
+  border-radius: 10px;
 }
 
-/* EMOJI NUR BEI FEHLENDEM FOTO */
+/* EMOJI NUR WENN BILD FEHLT */
 
 .picture-area .emoji {
   display: flex;
@@ -169,25 +226,26 @@ select,
   height: 100%;
   align-items: center;
   justify-content: center;
-  font-size: clamp(35px, 7vw, 85px);
+  font-size: clamp(45px, 8vw, 95px);
 }
 
-.picture-area .emoji[hidden],
-.picture-area img[hidden] {
+.picture-area img[hidden],
+.picture-area .emoji[hidden] {
   display: none !important;
 }
 
-/* KARTENNAME */
+/* BILDNAME */
 
 .card-label {
   display: block;
   flex: 0 0 auto;
   width: 100%;
-  padding: 5px 2px;
+  padding: 3px 2px;
   text-align: center;
-  font-size: clamp(10px, 1.5vw, 16px);
+  font-size: clamp(10px, 1.5vw, 15px);
   font-weight: bold;
   color: #174b40;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
@@ -203,24 +261,33 @@ select,
   outline-offset: 3px;
 }
 
-/* LERNERKLÄRUNG */
+/* AUDIO-BEREICH */
 
 .explanation {
-  background: white;
-  border: 3px solid #d6b15c;
-  border-radius: 16px;
-  padding: 22px;
-  margin-top: 25px;
+  background: #e0f5e6;
+  border: 3px solid #147d68;
+  border-radius: 18px;
+  padding: 25px;
   text-align: center;
-  line-height: 1.7;
+  margin-top: 25px;
 }
 
 .explanation h2 {
-  margin-top: 0;
   color: #147d68;
+  font-size: 24px;
 }
 
-/* BELOHNUNG */
+#audioStatus {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+#repeatAudio {
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+/* GEWINNERANZEIGE */
 
 .reward {
   text-align: center;
@@ -239,6 +306,7 @@ footer {
 /* SMARTPHONE */
 
 @media (max-width: 500px) {
+
   main {
     padding: 10px;
   }
@@ -264,123 +332,9 @@ footer {
   .controls {
     gap: 8px;
   }
-}
 
-/* ALLE MEMORY-BILDER GROSS DARSTELLEN */
-
-.card-front {
-  display: flex;
-  flex-direction: column;
-  padding: 5px;
-  gap: 3px;
-  background: #d8f4dd;
-  overflow: hidden;
-}
-
-/* Bildbereich nutzt fast die gesamte Karte */
-.picture-area {
-  display: block;
-  position: relative;
-  width: 100%;
-  height: auto;
-  flex: 1 1 0;
-  min-height: 0;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #d8f4dd;
-}
-
-/* Comic-Bild vergrößern */
-.picture-area img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 10px;
-}
-
-/* Verhindert doppelte Bilder und Emojis */
-.picture-area img[hidden],
-.picture-area .emoji[hidden] {
-  display: none !important;
-}
-
-/* Emoji nur bei fehlendem Bild */
-.picture-area .emoji:not([hidden]) {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(50px, 8vw, 100px);
-}
-
-/* Beschriftung direkt unter dem Bild */
-.card-label {
-  display: block;
-  flex: 0 0 auto;
-  width: 100%;
-  padding: 3px 2px;
-  text-align: center;
-  font-size: clamp(10px, 1.5vw, 15px);
-  font-weight: bold;
-  color: #174b40;
-  line-height: 1.2;
-}
-
-/* Gefundene Paare */
-.card.matched .card-front {
-  background: #d8f4dd;
-  border-color: #27a365;
-}
-
-/* MEHRSPIELER-MODUS */
-
-.player-board {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 20px auto;
-  max-width: 800px;
-}
-
-.player-box {
-  background: white;
-  border: 3px solid #d6b15c;
-  border-radius: 14px;
-  padding: 15px;
-  text-align: center;
-  font-weight: bold;
-}
-
-.player-box.active {
-  background: #d8f4dd;
-  border-color: #147d68;
-  box-shadow: 0 0 12px #147d6855;
-}
-
-.player-name {
-  font-size: 18px;
-  margin-bottom: 8px;
-}
-
-.player-score {
-  font-size: 24px;
-  color: #147d68;
-}
-
-.current-turn {
-  text-align: center;
-  font-size: 22px;
-  font-weight: bold;
-  color: #147d68;
-  margin: 20px 0;
-}
-
-@media (max-width: 400px) {
   .player-box {
-    padding: 8px;
+    padding: 10px;
   }
 
   .player-name {
@@ -389,6 +343,10 @@ footer {
 
   .player-score {
     font-size: 20px;
+  }
+
+  .current-turn {
+    font-size: 18px;
   }
 }
 
@@ -403,8 +361,10 @@ footer {
 
 <p class="subtitle" id="subtitle">
 Entdecke die islamische Pilgerfahrt!
-Finde die gleichen Comic-Bilder und lerne etwas Neues.
+Finde die gleichen Comic-Bilder und höre spannende Erklärungen.
 </p>
+
+<!-- SPIELEINSTELLUNGEN -->
 
 <div class="controls">
 
@@ -421,54 +381,93 @@ Finde die gleichen Comic-Bilder und lerne etwas Neues.
 <select id="level">
 <option value="6">6 Paare</option>
 <option value="8">8 Paare</option>
-<option value="11">11 Paare</option>
-<option value="13" selected>13 Paare</option>
+<option value="10">10 Paare</option>
+<option value="12" selected>12 Paare</option>
 </select>
 </label>
 
-<button class="control-button" id="sound" type="button">
+<label>
+👥
+<select id="playerCount">
+<option value="1" selected>Alleine spielen</option>
+<option value="2">2 Spieler</option>
+<option value="3">3 Spieler</option>
+<option value="4">4 Spieler</option>
+</select>
+</label>
+
+<button
+  class="control-button"
+  id="sound"
+  type="button"
+>
 🔊 Ton an
 </button>
 
-<button class="control-button" id="restart" type="button">
+<button
+  class="control-button"
+  id="restart"
+  type="button"
+>
 🔄 Neues Spiel
 </button>
 
 </div>
 
-<div class="controls">
-
-  <label for="playerCount" id="playerCountLabel">
-    👥 Anzahl der Spieler:
-  </label>
-
-  <select id="playerCount">
-    <option value="1" selected>👤 Alleine spielen</option>
-    <option value="2" selected>2 Spieler</option>
-    <option value="3">3 Spieler</option>
-    <option value="4">4 Spieler</option>
-  </select>
-
-</div>
+<!-- SPIELER -->
 
 <div id="playerBoard" class="player-board"></div>
 
-<p id="currentTurn" class="current-turn" aria-live="polite"></p>
+<p
+  id="currentTurn"
+  class="current-turn"
+  aria-live="polite"
+></p>
+
+<!-- PUNKTE -->
 
 <div class="stats">
+
 <div>⭐ <span id="points">0</span></div>
+
 <div>🎯 <span id="moves">0</span></div>
+
 <div>✅ <span id="found">0</span></div>
+
 </div>
+
+<!-- MEMORY-KARTEN -->
 
 <div id="board" class="board"></div>
 
-<section class="explanation" id="explanation" aria-live="polite">
-<h2>📖 Wusstest du schon?</h2>
-<p>Finde ein Kartenpaar und lerne etwas über die Haddsch!</p>
+<!-- AUDIO-ERKLÄRUNGEN -->
+
+<section class="explanation" id="explanation">
+
+<h2 id="audioTitle">🔊 Hör gut zu!</h2>
+
+<p id="audioStatus" aria-live="polite">
+Finde zwei gleiche Karten und höre die Erklärung.
+</p>
+
+<button
+  class="control-button"
+  id="repeatAudio"
+  type="button"
+  disabled
+>
+🔁 Noch einmal anhören
+</button>
+
 </section>
 
-<div id="reward" class="reward" aria-live="polite"></div>
+<!-- GEWINNER -->
+
+<div
+  id="reward"
+  class="reward"
+  aria-live="polite"
+></div>
 
 <footer>
 Islamisches Lernmemory für Kinder von 8 bis 12 Jahren
@@ -480,149 +479,244 @@ Islamisches Lernmemory für Kinder von 8 bis 12 Jahren
 "use strict";
 
 /* =====================================
-   ALLE 13 MEMORY-BILDPAARE
+   ALLE 12 MEMORY-BILDPAARE
+   DROMEDAR WURDE ENTFERNT
 ===================================== */
 
 const cards = [
+
   {
     de: "Kaaba",
     ar: "الكعبة",
     emoji: "🕋",
     image: "kaaba.webp",
-    infoDE: "Die Kaaba steht in Mekka. Muslime richten sich beim Gebet in ihre Richtung.",
-    infoAR: "الكعبة في مكة المكرمة، وهي قبلة المسلمين في الصلاة."
+
+    infoDE:
+      "Die Kaaba steht in Mekka. Muslime richten sich beim Gebet in ihre Richtung.",
+
+    infoAR:
+      "الكعبة في مكة المكرمة، وهي قبلة المسلمين في الصلاة."
   },
+
   {
     de: "Ihram",
     ar: "الإحرام",
     emoji: "🤍",
     image: "ihram.webp",
-    infoDE: "Ihram ist ein besonderer Zustand während der Pilgerfahrt. Männer tragen dabei normalerweise zwei weiße Tücher.",
-    infoAR: "الإحرام حالة خاصة أثناء الحج، ويرتدي الرجال عادة قطعتين من القماش الأبيض."
+
+    infoDE:
+      "Ihram ist ein besonderer Zustand während der Pilgerfahrt. Männer tragen dabei normalerweise zwei weiße Tücher.",
+
+    infoAR:
+      "الإحرام حالة خاصة أثناء الحج، ويرتدي الرجال عادة قطعتين من القماش الأبيض."
   },
+
   {
     de: "Tawaf",
     ar: "الطواف",
     emoji: "🕋",
     image: "tawaf.webp",
-    infoDE: "Beim Tawaf umrunden Pilger die Kaaba siebenmal gegen den Uhrzeigersinn.",
-    infoAR: "يطوف الحجاج حول الكعبة سبعة أشواط عكس اتجاه عقارب الساعة."
+
+    infoDE:
+      "Beim Tawaf umrunden Pilger die Kaaba siebenmal gegen den Uhrzeigersinn.",
+
+    infoAR:
+      "يطوف الحجاج حول الكعبة سبعة أشواط عكس اتجاه عقارب الساعة."
   },
+
   {
     de: "Safa und Marwa",
     ar: "الصفا والمروة",
     emoji: "⛰️",
     image: "safa-marwa.webp",
-    infoDE: "Pilger gehen sieben Wegstrecken zwischen Safa und Marwa. Das erinnert an Hadschars Suche nach Wasser.",
-    infoAR: "يسعى الحجاج سبعة أشواط بين الصفا والمروة، تذكرا لسعي هاجر بحثا عن الماء."
+
+    infoDE:
+      "Pilger gehen sieben Wegstrecken zwischen Safa und Marwa. Das erinnert an Hadschars Suche nach Wasser.",
+
+    infoAR:
+      "يسعى الحجاج سبعة أشواط بين الصفا والمروة، تذكرا لسعي هاجر بحثا عن الماء."
   },
+
   {
     de: "Zamzam",
     ar: "زمزم",
     emoji: "💧",
     image: "zamzam.webp",
-    infoDE: "Zamzam ist ein besonderer Brunnen in Mekka. Er erinnert an Hadschar und ihren Sohn Ismail.",
-    infoAR: "زمزم بئر في مكة، ويرتبط بقصة هاجر وابنها إسماعيل."
+
+    infoDE:
+      "Zamzam ist ein besonderer Brunnen in Mekka. Er erinnert an Hadschar und ihren Sohn Ismail.",
+
+    infoAR:
+      "زمزم بئر في مكة، ويرتبط بقصة هاجر وابنها إسماعيل."
   },
+
   {
     de: "Arafat",
     ar: "عرفات",
     emoji: "🏔️",
     image: "arafat.webp",
-    infoDE: "Am Tag von Arafat beten die Pilger und bitten Allah um Vergebung.",
-    infoAR: "في يوم عرفة يدعو الحجاج الله ويطلبون منه المغفرة."
+
+    infoDE:
+      "Am Tag von Arafat beten die Pilger und bitten Allah um Vergebung.",
+
+    infoAR:
+      "في يوم عرفة يدعو الحجاج الله ويطلبون منه المغفرة."
   },
+
   {
     de: "Mina",
     ar: "منى",
     emoji: "⛺",
     image: "mina.webp",
-    infoDE: "In Mina übernachten viele Pilger in Zelten. Dort finden wichtige Handlungen der Haddsch statt.",
-    infoAR: "يبيت كثير من الحجاج في خيام منى، وتقام فيها مناسك مهمة."
+
+    infoDE:
+      "In Mina übernachten viele Pilger in Zelten. Dort finden wichtige Handlungen der Haddsch statt.",
+
+    infoAR:
+      "يبيت كثير من الحجاج في خيام منى، وتقام فيها مناسك مهمة."
   },
+
   {
     de: "Muzdalifa",
     ar: "مزدلفة",
     emoji: "🌙",
     image: "muzdalifa.webp",
-    infoDE: "Nach Arafat verbringen Pilger die Nacht in Muzdalifa. Viele sammeln dort kleine Steinchen.",
-    infoAR: "بعد عرفة يبيت الحجاج في مزدلفة، ويجمع كثير منهم الحصى."
+
+    infoDE:
+      "Nach Arafat verbringen Pilger die Nacht in Muzdalifa. Viele sammeln dort kleine Steinchen.",
+
+    infoAR:
+      "بعد عرفة يبيت الحجاج في مزدلفة، ويجمع كثير منهم الحصى."
   },
+
   {
     de: "Dschamarat",
     ar: "الجمرات",
     emoji: "🪨",
     image: "dschamarat.webp",
-    infoDE: "Bei den Dschamarat werfen Pilger kleine Steinchen auf drei markierte Stellen. Dies erinnert an die Zurückweisung von Versuchungen.",
-    infoAR: "يرمي الحجاج الحصى عند الجمرات الثلاث، تذكرا لرفض وساوس الشيطان."
+
+    infoDE:
+      "Bei den Dschamarat werfen Pilger kleine Steinchen auf drei markierte Stellen. Dies erinnert an die Zurückweisung von Versuchungen.",
+
+    infoAR:
+      "يرمي الحجاج الحصى عند الجمرات الثلاث، تذكرا لرفض وساوس الشيطان."
   },
+
   {
     de: "Hady-Schaf",
     ar: "الهدي",
     emoji: "🐑",
     image: "schaf.webp",
-    infoDE: "Hady ist ein Opfertier bei bestimmten Formen der Haddsch. Fleisch wird auch an bedürftige Menschen verteilt.",
-    infoAR: "الهدي ذبيحة تقدم في بعض أنواع الحج، ويوزع من لحمها على المحتاجين."
+
+    infoDE:
+      "Hady ist ein Opfertier bei bestimmten Formen der Haddsch. Fleisch wird auch an bedürftige Menschen verteilt.",
+
+    infoAR:
+      "الهدي ذبيحة تقدم في بعض أنواع الحج، ويوزع من لحمها على المحتاجين."
   },
- /* {
-    de: "Dromedar",
-    ar: "الجمل العربي",
-    emoji: "🐪",
-    image: "dromedar.webp",
-    infoDE: "Ein Dromedar hat einen Höcker. Früher war es ein wichtiges Transporttier in der arabischen Wüste.",
-    infoAR: "الجمل العربي له سنام واحد، وكان وسيلة نقل مهمة في الصحراء."
-  },*/
+
   {
     de: "Sujud",
     ar: "السجود",
     emoji: "🕌",
     image: "sujud.webp",
-    infoDE: "Beim Sujud berühren Stirn, Nase, Hände, Knie und Zehen den Boden. Sujud ist ein Teil des Gebets.",
-    infoAR: "في السجود تلامس الجبهة والأنف والكفان والركبتان وأطراف القدمين الأرض."
+
+    infoDE:
+      "Beim Sujud berühren Stirn, Nase, Hände, Knie und Zehen den Boden. Sujud ist ein Teil des Gebets.",
+
+    infoAR:
+      "في السجود تلامس الجبهة والأنف والكفان والركبتان وأطراف القدمين الأرض."
   },
+
   {
     de: "Dua",
     ar: "الدعاء",
     emoji: "🤲",
     image: "dua.webp",
-    infoDE: "Bei einer Dua bitten wir Allah um Hilfe, Schutz und Vergebung. Viele Menschen heben dabei ihre Hände.",
-    infoAR: "في الدعاء نسأل الله العون والحماية والمغفرة، ويرفع كثير من الناس أيديهم."
+
+    infoDE:
+      "Bei einer Dua bitten wir Allah um Hilfe, Schutz und Vergebung. Viele Menschen heben dabei ihre Hände.",
+
+    infoAR:
+      "في الدعاء نسأل الله العون والحماية والمغفرة، ويرفع كثير من الناس أيديهم."
   }
+
 ];
+
+/* =====================================
+   HTML-ELEMENTE
+===================================== */
+
+const board = document.getElementById("board");
+
+const pointsElement =
+  document.getElementById("points");
+
+const movesElement =
+  document.getElementById("moves");
+
+const foundElement =
+  document.getElementById("found");
+
+const reward =
+  document.getElementById("reward");
+
+const language =
+  document.getElementById("language");
+
+const level =
+  document.getElementById("level");
+
+const playerCountSelect =
+  document.getElementById("playerCount");
+
+const playerBoard =
+  document.getElementById("playerBoard");
+
+const currentTurnDisplay =
+  document.getElementById("currentTurn");
+
+const audioTitle =
+  document.getElementById("audioTitle");
+
+const audioStatus =
+  document.getElementById("audioStatus");
+
+const repeatAudio =
+  document.getElementById("repeatAudio");
 
 /* =====================================
    SPIELVARIABLEN
 ===================================== */
 
-const board = document.getElementById("board");
-const pointsElement = document.getElementById("points");
-const movesElement = document.getElementById("moves");
-const foundElement = document.getElementById("found");
-const explanation = document.getElementById("explanation");
-const reward = document.getElementById("reward");
-const language = document.getElementById("language");
-const level = document.getElementById("level");
-
 let firstCard = null;
 let secondCard = null;
+
 let locked = false;
 
 let moves = 0;
 let points = 0;
 let found = 0;
-let totalPairs = 13;
+
+let totalPairs = 12;
+
+let players = [];
+let currentPlayer = 0;
 
 let soundEnabled = true;
 let audioContext = null;
+
 let hideTimer = null;
-let lastExplanation = null;
+
+let currentAudioItem = null;
+let speechToken = 0;
 
 function isArabic() {
   return language.value === "ar";
 }
 
 /* =====================================
-   GERÄUSCHE
+   GERÄUSCHE BEIM KARTENAUFDECKEN
 ===================================== */
 
 function playSound(frequency) {
@@ -638,8 +732,11 @@ function playSound(frequency) {
       audioContext = new AudioClass();
     }
 
-    const oscillator = audioContext.createOscillator();
-    const volume = audioContext.createGain();
+    const oscillator =
+      audioContext.createOscillator();
+
+    const volume =
+      audioContext.createGain();
 
     oscillator.type = "sine";
     oscillator.frequency.value = frequency;
@@ -658,10 +755,215 @@ function playSound(frequency) {
     volume.connect(audioContext.destination);
 
     oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.16);
+    oscillator.stop(
+      audioContext.currentTime + 0.16
+    );
+
   } catch (error) {
     // Das Spiel funktioniert auch ohne Ton.
   }
+}
+
+/* =====================================
+   AUDIO-ERKLÄRUNGEN
+===================================== */
+
+function stopSpeech() {
+  speechToken++;
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function speakExplanation(item) {
+  if (!item) return;
+
+  stopSpeech();
+
+  if (!("speechSynthesis" in window)) {
+    audioStatus.textContent =
+      "Die Sprachausgabe wird nicht unterstützt.";
+    return;
+  }
+
+  const arabic = isArabic();
+
+  const text = arabic
+    ? item.infoAR
+    : item.infoDE;
+
+  const utterance =
+    new SpeechSynthesisUtterance(text);
+
+  utterance.lang = arabic
+    ? "ar-SA"
+    : "de-DE";
+
+  utterance.rate = 0.85;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+
+  const voices =
+    window.speechSynthesis.getVoices();
+
+  const matchingVoice = voices.find(voice =>
+    voice.lang.toLowerCase().startsWith(
+      arabic ? "ar" : "de"
+    )
+  );
+
+  if (matchingVoice) {
+    utterance.voice = matchingVoice;
+  }
+
+  const token = speechToken;
+
+  audioStatus.textContent = arabic
+    ? "🔊 استمع إلى الشرح..."
+    : "🔊 Höre dir die Erklärung an...";
+
+  utterance.onend = function() {
+    if (token === speechToken) {
+      audioStatus.textContent = arabic
+        ? "✅ انتهى الشرح."
+        : "✅ Erklärung beendet.";
+    }
+  };
+
+  utterance.onerror = function(event) {
+    if (
+      token === speechToken &&
+      event.error !== "canceled" &&
+      event.error !== "interrupted"
+    ) {
+      audioStatus.textContent = arabic
+        ? "تعذر تشغيل الصوت. حاول مرة أخرى."
+        : "Bitte erneut auf den Audio-Button klicken.";
+    }
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function showExplanation(item) {
+  currentAudioItem = item;
+
+  audioTitle.textContent =
+    "🔊 " + (
+      isArabic() ? item.ar : item.de
+    );
+
+  repeatAudio.disabled = false;
+
+  speakExplanation(item);
+}
+
+function showWelcome() {
+  stopSpeech();
+
+  currentAudioItem = null;
+
+  audioTitle.textContent = isArabic()
+    ? "🔊 استمع وتعلم!"
+    : "🔊 Hör gut zu!";
+
+  audioStatus.textContent = isArabic()
+    ? "اعثر على صورتين متطابقتين لتسمع الشرح."
+    : "Finde zwei gleiche Karten und höre die Erklärung.";
+
+  repeatAudio.disabled = true;
+}
+
+/* =====================================
+   SPIELER EINRICHTEN
+===================================== */
+
+function setupPlayers() {
+  const count = Number(playerCountSelect.value);
+
+  players = [];
+
+  for (let i = 0; i < count; i++) {
+    players.push({
+      name: "Spieler " + (i + 1),
+      score: 0,
+      pairs: 0
+    });
+  }
+
+  currentPlayer = 0;
+
+  updatePlayerBoard();
+}
+
+function updatePlayerBoard() {
+  playerBoard.replaceChildren();
+
+  const singlePlayer = players.length === 1;
+
+  playerBoard.style.gridTemplateColumns =
+    singlePlayer
+      ? "1fr"
+      : "repeat(2, minmax(0, 1fr))";
+
+  players.forEach(function(player, index) {
+    const box = document.createElement("div");
+    box.className = "player-box";
+
+    if (index === currentPlayer) {
+      box.classList.add("active");
+    }
+
+    const name = document.createElement("div");
+    name.className = "player-name";
+
+    if (singlePlayer) {
+      name.textContent = isArabic()
+        ? "👤 لاعب واحد"
+        : "👤 Einzelspieler";
+    } else {
+      name.textContent =
+        (index === currentPlayer ? "👉 " : "") +
+        (isArabic()
+          ? "اللاعب " + (index + 1)
+          : player.name);
+    }
+
+    const score = document.createElement("div");
+    score.className = "player-score";
+
+    score.textContent = "⭐ " + player.score;
+
+    const pairs = document.createElement("div");
+
+    pairs.textContent = isArabic()
+      ? "الأزواج: " + player.pairs
+      : "Paare: " + player.pairs;
+
+    box.append(name, score, pairs);
+    playerBoard.append(box);
+  });
+
+  if (singlePlayer) {
+    currentTurnDisplay.textContent = isArabic()
+      ? "🎯 العب واعثر على الأزواج!"
+      : "🎯 Finde alle Bildpaare!";
+  } else {
+    currentTurnDisplay.textContent = isArabic()
+      ? "🎯 دور اللاعب " + (currentPlayer + 1)
+      : "🎯 Spieler " + (currentPlayer + 1) +
+        " ist dran!";
+  }
+}
+
+function nextPlayer() {
+  if (players.length <= 1) return;
+
+  currentPlayer =
+    (currentPlayer + 1) % players.length;
+
+  updatePlayerBoard();
 }
 
 /* =====================================
@@ -670,16 +972,19 @@ function playSound(frequency) {
 
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(
+      Math.random() * (i + 1)
+    );
 
-    [array[i], array[j]] = [array[j], array[i]];
+    [array[i], array[j]] =
+      [array[j], array[i]];
   }
 
   return array;
 }
 
 /* =====================================
-   BILDER KORREKT ANZEIGEN
+   COMIC-BILDER ANZEIGEN
 ===================================== */
 
 function createPicture(item) {
@@ -709,52 +1014,6 @@ function createPicture(item) {
   picture.src = "images/" + item.image;
 
   return area;
-}
-
-/* =====================================
-   LERNERKLÄRUNGEN
-===================================== */
-
-function showExplanation(item) {
-  lastExplanation = item;
-
-  explanation.replaceChildren();
-
-  const title = document.createElement("h2");
-  const text = document.createElement("p");
-
-  title.textContent = "📖 " + (
-    isArabic() ? item.ar : item.de
-  );
-
-  text.textContent = isArabic()
-    ? item.infoAR
-    : item.infoDE;
-
-  explanation.dir = isArabic() ? "rtl" : "ltr";
-
-  explanation.append(title, text);
-}
-
-function showWelcome() {
-  lastExplanation = null;
-
-  explanation.replaceChildren();
-
-  const title = document.createElement("h2");
-  const text = document.createElement("p");
-
-  title.textContent = isArabic()
-    ? "📖 هل تعلم؟"
-    : "📖 Wusstest du schon?";
-
-  text.textContent = isArabic()
-    ? "اعثر على صورتين متطابقتين لتتعلم عن الحج!"
-    : "Finde ein Kartenpaar und lerne etwas über die Haddsch!";
-
-  explanation.dir = isArabic() ? "rtl" : "ltr";
-
-  explanation.append(title, text);
 }
 
 /* =====================================
@@ -834,18 +1093,24 @@ function flipCard(button, item, id) {
 
   if (firstCard.id === secondCard.id) {
 
-    // Richtiges Kartenpaar
+    // Richtiges Paar
+
     firstCard.button.classList.add("matched");
     secondCard.button.classList.add("matched");
 
     firstCard.button.disabled = true;
     secondCard.button.disabled = true;
 
+    players[currentPlayer].score += 100;
+    players[currentPlayer].pairs++;
+
     points += 100;
     found++;
 
     pointsElement.textContent = points;
     foundElement.textContent = found;
+
+    updatePlayerBoard();
 
     showExplanation(item);
     playSound(880);
@@ -859,7 +1124,8 @@ function flipCard(button, item, id) {
 
   } else {
 
-    // Falsches Kartenpaar
+    // Falsches Paar
+
     locked = true;
 
     hideTimer = setTimeout(function() {
@@ -869,22 +1135,68 @@ function flipCard(button, item, id) {
       firstCard = null;
       secondCard = null;
 
+      nextPlayer();
+
       locked = false;
       hideTimer = null;
+
     }, 1100);
   }
 }
 
 /* =====================================
-   BELOHNUNG
+   GEWINNER ERMITTELN
 ===================================== */
 
 function showReward() {
-  reward.textContent = isArabic()
-    ? "🏆 أحسنت! لقد وجدت جميع الأزواج! ⭐ " +
-      points + " نقطة"
-    : "🏆 Maschallah! Alle Paare gefunden! ⭐ " +
-      points + " Punkte!";
+  if (players.length === 1) {
+    reward.textContent = isArabic()
+      ? "🏆 أحسنت! وجدت جميع الأزواج! ⭐ " +
+        points + " نقطة"
+      : "🏆 Maschallah! Alle Paare gefunden! ⭐ " +
+        points + " Punkte!";
+
+  } else {
+
+    const highestScore = Math.max(
+      ...players.map(player => player.score)
+    );
+
+    const winners = players
+      .map((player, index) => ({
+        index: index + 1,
+        score: player.score
+      }))
+      .filter(player =>
+        player.score === highestScore
+      );
+
+    const winnerNames = winners
+      .map(player => isArabic()
+        ? "اللاعب " + player.index
+        : "Spieler " + player.index
+      )
+      .join(", ");
+
+    if (winners.length === 1) {
+      reward.textContent = isArabic()
+        ? "🏆 الفائز: " + winnerNames +
+          " ⭐ " + highestScore
+        : "🏆 Maschallah! " + winnerNames +
+          " gewinnt mit " + highestScore +
+          " Punkten!";
+    } else {
+      reward.textContent = isArabic()
+        ? "🏆 تعادل بين: " + winnerNames
+        : "🏆 Unentschieden! " +
+          winnerNames +
+          " gewinnen gemeinsam!";
+    }
+  }
+
+  currentTurnDisplay.textContent = isArabic()
+    ? "🎉 انتهت اللعبة!"
+    : "🎉 Das Spiel ist beendet!";
 
   playSound(1050);
 }
@@ -915,9 +1227,13 @@ function startGame() {
 
   showWelcome();
 
+  setupPlayers();
+
   totalPairs = Number(level.value);
 
-  const selectedCards = cards.slice(0, totalPairs);
+  const selectedCards =
+    cards.slice(0, totalPairs);
+
   const deck = [];
 
   selectedCards.forEach(function(item, index) {
@@ -941,12 +1257,15 @@ function startGame() {
 ===================================== */
 
 language.addEventListener("change", function() {
-  document.documentElement.lang = language.value;
+  stopSpeech();
+
+  document.documentElement.lang =
+    language.value;
 
   document.getElementById("subtitle").textContent =
     isArabic()
-      ? "اكتشف رحلة الحج! اعثر على الصور المتطابقة وتعلم شيئا جديدا."
-      : "Entdecke die islamische Pilgerfahrt! Finde die gleichen Comic-Bilder und lerne etwas Neues.";
+      ? "اكتشف رحلة الحج! اعثر على الصور المتطابقة واستمع إلى الشرح."
+      : "Entdecke die islamische Pilgerfahrt! Finde die gleichen Comic-Bilder und höre spannende Erklärungen.";
 
   document.getElementById("restart").textContent =
     isArabic()
@@ -955,20 +1274,42 @@ language.addEventListener("change", function() {
 
   document.getElementById("sound").textContent =
     soundEnabled
-      ? (isArabic() ? "🔊 الصوت يعمل" : "🔊 Ton an")
-      : (isArabic() ? "🔇 الصوت مغلق" : "🔇 Ton aus");
+      ? (isArabic()
+          ? "🔊 الصوت يعمل"
+          : "🔊 Ton an")
+      : (isArabic()
+          ? "🔇 الصوت مغلق"
+          : "🔇 Ton aus");
 
-  board.querySelectorAll(".card").forEach(function(button) {
-    const id = Number(button.dataset.id);
+  repeatAudio.textContent = isArabic()
+    ? "🔁 استمع مرة أخرى"
+    : "🔁 Noch einmal anhören";
 
-    button.querySelector(".card-label").textContent =
-      isArabic()
-        ? cards[id].ar
-        : cards[id].de;
-  });
+  board.querySelectorAll(".card").forEach(
+    function(button) {
+      const id = Number(button.dataset.id);
 
-  if (lastExplanation) {
-    showExplanation(lastExplanation);
+      button.querySelector(".card-label").textContent =
+        isArabic()
+          ? cards[id].ar
+          : cards[id].de;
+    }
+  );
+
+  updatePlayerBoard();
+
+  if (currentAudioItem) {
+    audioTitle.textContent =
+      "🔊 " + (
+        isArabic()
+          ? currentAudioItem.ar
+          : currentAudioItem.de
+      );
+
+    audioStatus.textContent = isArabic()
+      ? "اضغط على الزر لسماع الشرح."
+      : "Klicke auf den Button, um die Erklärung zu hören.";
+
   } else {
     showWelcome();
   }
@@ -979,7 +1320,20 @@ language.addEventListener("change", function() {
 });
 
 /* =====================================
-   TON EIN- UND AUSSCHALTEN
+   AUDIO WIEDERHOLEN
+===================================== */
+
+repeatAudio.addEventListener(
+  "click",
+  function() {
+    if (currentAudioItem) {
+      speakExplanation(currentAudioItem);
+    }
+  }
+);
+
+/* =====================================
+   KARTENGERÄUSCHE EIN/AUS
 ===================================== */
 
 document.getElementById("sound").addEventListener(
@@ -988,13 +1342,17 @@ document.getElementById("sound").addEventListener(
     soundEnabled = !soundEnabled;
 
     this.textContent = soundEnabled
-      ? (isArabic() ? "🔊 الصوت يعمل" : "🔊 Ton an")
-      : (isArabic() ? "🔇 الصوت مغلق" : "🔇 Ton aus");
+      ? (isArabic()
+          ? "🔊 الصوت يعمل"
+          : "🔊 Ton an")
+      : (isArabic()
+          ? "🔇 الصوت مغلق"
+          : "🔇 Ton aus");
   }
 );
 
 /* =====================================
-   NEUSTART
+   NEUSTART UND SPIELEINSTELLUNGEN
 ===================================== */
 
 document.getElementById("restart").addEventListener(
@@ -1004,7 +1362,14 @@ document.getElementById("restart").addEventListener(
 
 level.addEventListener("change", startGame);
 
-/* SPIEL STARTEN */
+playerCountSelect.addEventListener(
+  "change",
+  startGame
+);
+
+/* =====================================
+   SPIEL STARTEN
+===================================== */
 
 startGame();
 
