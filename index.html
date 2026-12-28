@@ -378,6 +378,24 @@ Finde die gleichen Comic-Bilder und lerne etwas Neues.
 
 </div>
 
+<div class="controls">
+
+  <label for="playerCount" id="playerCountLabel">
+    👥 Anzahl der Spieler:
+  </label>
+
+  <select id="playerCount">
+    <option value="2" selected>2 Spieler</option>
+    <option value="3">3 Spieler</option>
+    <option value="4">4 Spieler</option>
+  </select>
+
+</div>
+
+<div id="playerBoard" class="player-board"></div>
+
+<p id="currentTurn" class="current-turn" aria-live="polite"></p>
+
 <div class="stats">
 <div>⭐ <span id="points">0</span></div>
 <div>🎯 <span id="moves">0</span></div>
